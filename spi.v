@@ -1,24 +1,24 @@
 module spi_slave( 
-    input logic clk,
-    input logic rst_,
-    input logic mosi,
-    output logic miso,
-    input logic sclk,
-    input logic cs_,
-    input logic [1:0] mode
+    input wire clk,
+    input wire rst_,
+    input wire mosi,
+    output wire miso,
+    input wire sclk,
+    input wire cs_,
+    input wire [1:0] mode
 );
 
-    logic CPOL, CPHA;
-    logic prev_sclk, prev_cs_;
-    logic sclk_rising_edge, sclk_falling_edge;
-    logic cs_rising_edge, cs_falling_edge;
-    logic leading_edge, trailing_edge;
-    logic sample_edge, shift_edge;
-    logic [3:0] bit_count;
+    wire CPOL, CPHA;
+    reg prev_sclk, prev_cs_;
+    wire sclk_rising_edge, sclk_falling_edge;
+    wire cs_rising_edge, cs_falling_edge;
+    wire leading_edge, trailing_edge;
+    wire sample_edge, shift_edge;
+    reg [3:0] bit_count;
 
-    logic [7:0] tx_shift;
-    logic [7:0] tx_count;
-    logic [7:0] rx_shift;
+    reg [7:0] tx_shift;
+    reg [7:0] tx_count;
+    reg [7:0] rx_shift;
     
     assign CPOL = mode[1];
     assign CPHA = mode[0];
