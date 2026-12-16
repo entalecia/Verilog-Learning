@@ -8,7 +8,7 @@ module reg_file(
     output [31:0] read_data1,
     output [31:0] read_data2
 );
-    logic [31:0] registers [31:0];
+    reg [31:0] registers [31:0];
 
     assign read_data1 = registers[read_reg1];
     assign read_data2 = registers[read_reg2];
