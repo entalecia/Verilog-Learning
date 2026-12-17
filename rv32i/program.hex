@@ -1,0 +1,11 @@
+// RV32I Smoke Test
+00500093 // 0x00: addi x1, x0, 5      (x1 = 5)
+00C00113 // 0x04: addi x2, x0, 12     (x2 = 12)
+002081B3 // 0x08: add  x3, x1, x2     (x3 = 17)
+40110233 // 0x0C: sub  x4, x2, x1     (x4 = 7)
+00302023 // 0x10: sw   x3, 0(x0)      (DMEM[0] = 17)
+00002283 // 0x14: lw   x5, 0(x0)      (x5 = 17)
+00518463 // 0x18: beq  x3, x5, 8      (taken -> jump to 0x20)
+06300313 // 0x1C: addi x6, x0, 99     (SKIPPED if branch works)
+00100393 // 0x20: addi x7, x0, 1      (x7 = 1)
+0000006F // 0x24: jal  x0, 0          (infinite halt loop)
