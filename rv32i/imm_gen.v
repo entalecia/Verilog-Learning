@@ -1,6 +1,6 @@
 module imm_gen(
     input [31:0] instr,
-    output [31:0] imm
+    output reg [31:0] imm
 );
 
     always @(*) begin

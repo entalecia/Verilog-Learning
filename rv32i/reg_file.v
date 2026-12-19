@@ -13,9 +13,10 @@ module reg_file(
     assign read_data1 = registers[read_reg1];
     assign read_data2 = registers[read_reg2];
 
+    integer i;
     always @(posedge clk or posedge rst) begin
         if (rst) begin
-            for (int i = 0; i < 32; i++) begin
+            for (i = 0; i < 32; i++) begin
                 registers[i] <= 32'b0;
             end
         end else if (regWrite) begin
