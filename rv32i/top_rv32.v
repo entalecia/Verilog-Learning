@@ -70,7 +70,7 @@ module top_rv32(
         .Branch(Branch),
         .AluSrc1(AluSrc1),
         .AluSrc2(AluSrc2),
-        .regWrite(regWrite),
+        .RegWrite(regWrite),
         .AluOp(AluOp)
     );
 

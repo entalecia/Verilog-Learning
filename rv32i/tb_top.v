@@ -14,8 +14,7 @@ module tb_top_rv32;
 
     always @(posedge clk) begin
         if (!rst) begin
-            $display("Cyc %2d | PC=0x%02h | Instr=0x%08h | ALU=0x%08h | RegWr=%b | WB=0x%08h",
-                     cycle,
+            $display("PC=0x%02h | Instr=0x%08h | ALU=0x%08h | RegWr=%b | WB=0x%08h",
                      dut.pc,
                      dut.read_instruction,
                      dut.alu_result,
