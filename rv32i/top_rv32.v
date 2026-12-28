@@ -1,7 +1,13 @@
 module top_rv32(
-    input wire clk,
-    input wire rst
+    input  wire        clk,
+    input  wire        rst,
+    output wire [31:0] dbg_pc,
+    output wire [31:0] dbg_instr,
+    output wire [31:0] dbg_alu_result,
+    output wire [31:0] dbg_write_data,
+    output wire        dbg_reg_write
 );
+
     wire [31:0] next_pc;
     wire [31:0] pc;
     wire [31:0] read_instruction;
@@ -112,4 +118,9 @@ module top_rv32(
 
     assign write_data = lui ? imm : mux3;
 
+    assign dbg_pc         = pc;
+    assign dbg_instr      = read_instruction;
+    assign dbg_alu_result = alu_result;
+    assign dbg_write_data = write_data;
+    assign dbg_reg_write  = regWrite;
 endmodule
