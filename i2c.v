@@ -1,4 +1,3 @@
-// Core synthesizable I2C Slave (Verilog-2001)
 module i2c_slave #(
     parameter [6:0] SLAVE_ADDR = 7'b0101010
 )(
@@ -12,9 +11,9 @@ module i2c_slave #(
     output reg        rx_valid    
 );
 
-    // 1. 3-FF Synchronizers for asynchronous bus lines
-    reg [2:0] scl_sync;
-    reg [2:0] sda_sync;
+    // 3-FF Synchronizers for asynchronous bus lines
+    (* ASYNC_REG = "TRUE" *) reg [2:0] scl_sync;
+    (* ASYNC_REG = "TRUE" *) reg [2:0] sda_sync;
 
     always @(posedge clk or negedge rst_) begin
         if (!rst_) begin
@@ -50,7 +49,6 @@ module i2c_slave #(
     reg       rw_bit;
     reg       master_ack;
 
-    // 4. Single Sequential FSM
     always @(posedge clk or negedge rst_) begin
         if (!rst_) begin
             state      <= IDLE;
@@ -61,7 +59,9 @@ module i2c_slave #(
             master_ack <= 1'b0;
             rx_data    <= 8'd0;
             rx_valid   <= 1'b0;
-        end else begin
+        end 
+        else begin
+            
             rx_valid <= 1'b0;
 
             // Highest priority: START / Repeated START / STOP
@@ -73,7 +73,8 @@ module i2c_slave #(
                 state     <= IDLE;
                 bit_count <= 4'd0;
                 sda_oe    <= 1'b0;
-            end else begin
+            end 
+            else begin
                 case (state)
                     IDLE: begin
                         sda_oe    <= 1'b0;
@@ -173,31 +174,4 @@ module i2c_slave #(
             end
         end
     end
-endmodule
-
-// Top-level pin wrapper for FPGA / Bench Open-Drain I/O
-module i2c_slave_top (
-    input  wire       clk,
-    input  wire       rst_,
-    input  wire       scl,
-    inout  wire       sda,
-    output wire [7:0] rx_data,
-    output wire       rx_valid
-);
-    wire sda_in;
-    wire sda_oe;
-
-    assign sda_in = sda;
-    assign sda    = sda_oe ? 1'b0 : 1'bz;
-
-    i2c_slave #(.SLAVE_ADDR(7'b0101010)) u_slave (
-        .clk      (clk),
-        .rst_     (rst_),
-        .scl      (scl),
-        .sda_in   (sda_in),
-        .sda_oe   (sda_oe),
-        .tx_data  (rx_data),
-        .rx_data  (rx_data),
-        .rx_valid (rx_valid)
-    );
 endmodule
