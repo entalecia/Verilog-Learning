@@ -1,2 +1,29 @@
+# Icarus Verilog / waveforms
 *.vvp
 *.vcd
+*.fst
+*.gtkw
+
+# Vivado
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+.Xil/
+xsim.dir/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+
+# ModelSim / Questa
+work/
+transcript
+*.wlf
+
+# Editor / OS
+.vscode/
+Thumbs.db
+.DS_Store

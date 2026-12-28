@@ -23,7 +23,7 @@ module spi_slave(
     assign CPOL = mode[1];
     assign CPHA = mode[0];
 
-    always_ff @(posedge clk or negedge rst_) begin
+    always @(posedge clk or negedge rst_) begin
         if (!rst_) begin
             prev_sclk <= 0;
             prev_cs_ <= 1;
@@ -47,7 +47,7 @@ module spi_slave(
 
     assign miso = (!cs_) ? tx_shift[7] : 1'bz;
 
-    always_ff @(posedge clk or negedge rst_) begin
+    always @(posedge clk or negedge rst_) begin
         if (!rst_) begin
             bit_count <= 0;
             tx_shift <= 8'd20;

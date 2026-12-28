@@ -19,7 +19,7 @@ module reg_file(
             for (i = 0; i < 32; i = i + 1) begin
                 registers[i] <= 32'b0;
             end
-        end else if (regWrite) begin
+        end else if (regWrite && write_reg != 5'd0) begin // x0 is hardwired to zero
             registers[write_reg] <= write_data;
         end
     end
