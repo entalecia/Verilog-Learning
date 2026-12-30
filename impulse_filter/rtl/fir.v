@@ -1,10 +1,10 @@
 `timescale 1ns/1ps
 
 module fir (
-    input  wire               clk,    
-    input  wire               rst,    
-    input  wire               en,     
-    input  wire signed [15:0] x_in, // Q1.15
+    input  clk,    
+    input  rst,    
+    input  en,     
+    input  signed [15:0] x_in, // Q1.15
     output reg  signed [15:0] y_out   // Q1.15
 );
 
