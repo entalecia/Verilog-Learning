@@ -11,6 +11,7 @@ Each design has its own folder, with synthesizable source in `rtl/` and testbenc
 | [`i2c/`](i2c) | I2C slave with a 7-bit address, multi-byte read and write, and repeated START | Self-checking testbench |
 | [`spi/`](spi) | 8-bit SPI slave supporting modes 0 to 3 | Directed testbench, checked from printed output and waveforms |
 | [`rv32i/`](rv32i) | Single-cycle RISC-V processor based on the RV32I instruction set | Directed ALU testbench, and a short program run on the full core |
+| [`impulse_filter/`](impulse_filter) | FIR and IIR low-pass filters with a 1 kHz cutoff at a 10 kHz sample rate | Self-checking testbenches |
 
 ### I2C slave
 
@@ -32,6 +33,20 @@ Each design has its own folder, with synthesizable source in `rtl/` and testbenc
 - Arithmetic, logic, load, store, branch, jump, LUI and AUIPC instructions
 - FENCE, ECALL and EBREAK are not implemented
 - `program.hex` holds the test program loaded into instruction memory
+
+### FIR and IIR filters
+
+Both filters take and return signed 16-bit Q1.15 samples, accept a new sample on each clock where `en` is high, and saturate the output instead of wrapping.
+
+| | FIR (`fir.v`) | IIR (`iir.v`) |
+| --- | --- | --- |
+| Type | 15-tap windowed sinc (Hamming) | 2nd-order Butterworth, Direct Form I |
+| Coefficients | Q1.15 | Q2.14 |
+| Latency | 3 clock cycles | 1 clock cycle |
+| Multipliers | 15 | 5 |
+
+- `fir_calc.py` and `iir_calc.py` calculate the coefficients and print them as Verilog constants
+- Tests cover the impulse response, DC gain, rejection of a 2.5 kHz tone, and recovery of a 500 Hz sine mixed with 2.5 kHz noise
 
 ## Running the simulations
 
@@ -71,4 +86,22 @@ vvp rv32i.vvp
 
 Run the processor simulation from inside `rv32i/`, because `program.hex` is loaded from the current directory.
 
-The I2C, SPI and ALU testbenches also write a `.vcd` file, which can be opened in [GTKWave](https://gtkwave.sourceforge.net/).
+**FIR filter**
+
+```sh
+cd impulse_filter
+iverilog -g2012 -o fir.vvp rtl/fir.v tb/tb_fir.v
+vvp fir.vvp
+```
+
+**IIR filter**
+
+```sh
+cd impulse_filter
+iverilog -g2012 -o iir.vvp rtl/iir.v tb/tb_iir.v
+vvp iir.vvp
+```
+
+To print the filter coefficients, run `python fir_calc.py` or `python iir_calc.py` from inside `impulse_filter/`.
+
+The I2C, SPI, ALU, FIR and IIR testbenches also write a `.vcd` file, which can be opened in [GTKWave](https://gtkwave.sourceforge.net/).
