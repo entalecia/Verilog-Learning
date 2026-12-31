@@ -11,7 +11,7 @@ module fft8_top (
     input  signed [15:0] x4_re, x4_im, x5_re, x5_im,
     input  signed [15:0] x6_re, x6_im, x7_re, x7_im,
     // 8 Complex Outputs (Q1.15)
-    output valid_out,
+    output reg valid_out,
     output signed [15:0] y0_re, y0_im, y1_re, y1_im,
     output signed [15:0] y2_re, y2_im, y3_re, y3_im,
     output signed [15:0] y4_re, y4_im, y5_re, y5_im,
@@ -64,16 +64,16 @@ module fft8_top (
         .a_re(x2_re),   .a_im(x2_im),
         .b_re(x6_re),   .b_im(x6_im),
         .w_re(W0_RE),   .w_im(W0_IM),
-        .x_re(s1_4_re), .x_im(s1_4_im),
-        .y_re(s1_5_re), .y_im(s1_5_im)
+        .x_re(s1_2_re), .x_im(s1_2_im),
+        .y_re(s1_3_re), .y_im(s1_3_im)
     );
     butterfly bf1_2 (
         .clk (clk),     .rst (rst),     .en (en),
         .a_re(x1_re),   .a_im(x1_im),
         .b_re(x5_re),   .b_im(x5_im),
         .w_re(W0_RE),   .w_im(W0_IM),
-        .x_re(s1_2_re), .x_im(s1_2_im),
-        .y_re(s1_3_re), .y_im(s1_3_im)
+        .x_re(s1_4_re), .x_im(s1_4_im),
+        .y_re(s1_5_re), .y_im(s1_5_im)
     );
     butterfly bf1_3 (
         .clk (clk),     .rst (rst),     .en (en),

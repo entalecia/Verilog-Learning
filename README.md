@@ -12,6 +12,7 @@ Each design has its own folder, with synthesizable source in `rtl/` and testbenc
 | [`spi/`](spi) | 8-bit SPI slave supporting modes 0 to 3 | Directed testbench, checked from printed output and waveforms |
 | [`rv32i/`](rv32i) | Single-cycle RISC-V processor based on the RV32I instruction set | Directed ALU testbench, and a short program run on the full core |
 | [`impulse_filter/`](impulse_filter) | FIR and IIR low-pass filters with a 1 kHz cutoff at a 10 kHz sample rate | Self-checking testbenches |
+| [`fft/`](fft) | 8-point radix-2 FFT with complex 16-bit inputs and outputs | Self-checking testbench |
 
 ### I2C slave
 
@@ -47,6 +48,15 @@ Both filters take and return signed 16-bit Q1.15 samples, accept a new sample on
 
 - `fir_calc.py` and `iir_calc.py` calculate the coefficients and print them as Verilog constants
 - Tests cover the impulse response, DC gain, rejection of a 2.5 kHz tone, and recovery of a 500 Hz sine mixed with 2.5 kHz noise
+
+### 8-point FFT
+
+- Decimation-in-time structure with three pipelined stages of four butterflies (`butterfly.v`), connected in `fft8_top`
+- Signed Q1.15 samples and Q2.14 twiddle factors
+- All eight complex samples are applied in parallel, and a new frame is accepted on each clock where `en` is high
+- Latency of 3 clock cycles, with `valid_out` marking the frame that entered with `valid_in`
+- Each stage halves its result to prevent overflow, so the output is the DFT divided by 8; the butterflies also saturate instead of wrapping
+- Tests cover a DC input, an impulse, and cosines at bins 1 and 2, all with real inputs and a tolerance of ±2 LSB
 
 ## Running the simulations
 
@@ -102,6 +112,14 @@ iverilog -g2012 -o iir.vvp rtl/iir.v tb/tb_iir.v
 vvp iir.vvp
 ```
 
+**FFT**
+
+```sh
+cd fft
+iverilog -g2012 -o fft.vvp rtl/*.v tb/tb_fft.v
+vvp fft.vvp
+```
+
 To print the filter coefficients, run `python fir_calc.py` or `python iir_calc.py` from inside `impulse_filter/`.
 
-The I2C, SPI, ALU, FIR and IIR testbenches also write a `.vcd` file, which can be opened in [GTKWave](https://gtkwave.sourceforge.net/).
+The I2C, SPI, ALU, FIR, IIR and FFT testbenches also write a `.vcd` file, which can be opened in [GTKWave](https://gtkwave.sourceforge.net/).
